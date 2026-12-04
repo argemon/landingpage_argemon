@@ -3,9 +3,12 @@
 import { Building2, ArrowRight } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 
-export function Experience() {
-  const { t } = useI18n();
+import type { ExperienceEntry } from "@/v0-cms.config";
+
+export function Experience({ entries }: { entries: ExperienceEntry[] }) {
+  const { t, locale } = useI18n();
   const e = t.experience;
+  const items = [...entries.map(entry => ({ ...entry, ...entry[locale] })), ...e.items];
 
   return (
     <section id="experiencia" className="px-6 py-24 lg:px-20 border-t border-border">
@@ -26,7 +29,7 @@ export function Experience() {
           <div className="absolute left-4 top-2 bottom-2 w-px bg-border md:left-5" />
 
           <div className="space-y-10">
-            {e.items.map((item, index) => (
+            {items.map((item, index) => (
               <article key={index} className="relative pl-12 md:pl-16">
                 {/* Node */}
                 <div className="absolute left-0 top-1 flex items-center justify-center w-8 h-8 rounded-full bg-card border border-accent/50 md:w-10 md:h-10">

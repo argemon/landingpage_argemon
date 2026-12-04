@@ -1,4 +1,7 @@
-"use client";
+import { createCms } from "v0-cms";
+import config from "@/v0-cms.config";
+
+const cms = createCms({ config });
 
 import { Hero } from "@/components/hero";
 import { AboutShort } from "@/components/about-short";
@@ -11,7 +14,8 @@ import { About } from "@/components/about";
 import { Contact } from "@/components/contact";
 import { Footer } from "@/components/footer";
 
-export default function Home() {
+export default async function Home() {
+  const entries = await cms.getEntries("experience");
   return (
     <main className="min-h-screen">
       {/*
@@ -38,7 +42,7 @@ export default function Home() {
       */}
       <Hero />
       <AboutShort />
-      <Experience />
+      <Experience entries={entries.map(({ data }) => data)} />
       <Projects />
       <Stack />
       <Authority />
