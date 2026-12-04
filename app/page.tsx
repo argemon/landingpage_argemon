@@ -15,7 +15,9 @@ import { Contact } from "@/components/contact";
 import { Footer } from "@/components/footer";
 
 export default async function Home() {
-  const entries = await cms.getEntries("experience");
+  const [entries, projects] = await Promise.all([
+    cms.getEntries("experience"), cms.getEntries("projects"),
+  ]);
   return (
     <main className="min-h-screen">
       {/*
@@ -43,7 +45,7 @@ export default async function Home() {
       <Hero />
       <AboutShort />
       <Experience entries={entries.map(({ data }) => data)} />
-      <Projects />
+      <Projects entries={projects.map(({ data, slug }) => ({ ...data, slug }))} />
       <Stack />
       <Authority />
       <About />

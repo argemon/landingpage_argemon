@@ -2,6 +2,7 @@
 
 import { GitBranch, ArrowRight } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
+import type { ProjectEntry } from "@/v0-cms.config";
 
 const projectStacks = [
   ["C#", "ASP.NET", "PL/SQL", "SQL Server", "Oracle"],
@@ -9,9 +10,16 @@ const projectStacks = [
   ["C#", "Angular", "TypeScript", "SQL Server", "REST API"],
 ];
 
-export function Projects() {
-  const { t } = useI18n();
+export function Projects({ entries }: { entries: (ProjectEntry & { slug: string })[] }) {
+  const { t, locale } = useI18n();
   const p = t.projects;
+  const projects = [
+    ...p.items.map((project, index) => ({ ...project, key: project.id, stack: projectStacks[index] })),
+    ...entries.map((entry, index) => ({
+      ...entry[locale], key: entry.slug, id: String(p.items.length + index + 1).padStart(2, '0'),
+      client: `${entry.company} · ${t.experience.clientLabel}: ${entry.client}`, stack: entry.stack,
+    })),
+  ];
 
   return (
     <section id="projetos" className="px-6 py-24 lg:px-20 border-t border-border">
@@ -27,9 +35,9 @@ export function Projects() {
 
         {/* Projects list */}
         <div className="space-y-12">
-          {p.items.map((project, idx) => (
+          {projects.map((project) => (
             <article
-              key={project.id}
+              key={project.key}
               className="group border border-border rounded-lg overflow-hidden hover:border-accent/50 transition-colors"
             >
               {/* Project header */}
@@ -70,7 +78,7 @@ export function Projects() {
                       {p.labels.stack}
                     </h4>
                     <div className="flex flex-wrap gap-2">
-                      {projectStacks[idx].map((tech) => (
+                      {project.stack.map((tech) => (
                         <span
                           key={tech}
                           className="px-2 py-1 bg-muted text-xs font-mono rounded border border-border"
@@ -80,7 +88,7 @@ export function Projects() {
                       ))}
                     </div>
                   </div>
-                  <div>
+                  {project.results.length > 0 && <div>
                     <h4 className="font-mono text-xs text-muted-foreground mb-2 uppercase tracking-wider">
                       {p.labels.results}
                     </h4>
@@ -92,7 +100,7 @@ export function Projects() {
                         </li>
                       ))}
                     </ul>
-                  </div>
+                  </div>}
                 </div>
               </div>
             </article>
