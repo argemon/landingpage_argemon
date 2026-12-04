@@ -15,11 +15,11 @@ export function Projects({ entries }: { entries: (ProjectEntry & { slug: string 
   const p = t.projects;
   const projects = [
     ...p.items.map((project, index) => ({ ...project, key: project.id, stack: projectStacks[index] })),
-    ...entries.map((entry, index) => ({
-      ...entry[locale], key: entry.slug, id: String(p.items.length + index + 1).padStart(2, '0'),
+    ...entries.map((entry) => ({
+      ...entry[locale], key: entry.slug,
       client: `${entry.company} · ${t.experience.clientLabel}: ${entry.client}`, stack: entry.stack,
     })),
-  ];
+  ].sort((a, b) => Number(b.key === 'femsa-oms') - Number(a.key === 'femsa-oms'));
 
   return (
     <section id="projetos" className="px-6 py-24 lg:px-20 border-t border-border">
@@ -35,7 +35,7 @@ export function Projects({ entries }: { entries: (ProjectEntry & { slug: string 
 
         {/* Projects list */}
         <div className="space-y-12">
-          {projects.map((project) => (
+          {projects.map((project, index) => (
             <article
               key={project.key}
               className="group border border-border rounded-lg overflow-hidden hover:border-accent/50 transition-colors"
@@ -44,7 +44,7 @@ export function Projects({ entries }: { entries: (ProjectEntry & { slug: string 
               <div className="p-6 md:p-8 bg-card border-b border-border">
                 <div className="flex items-start justify-between gap-4 mb-4">
                   <div>
-                    <span className="font-mono text-accent text-sm">#{project.id}</span>
+                    <span className="font-mono text-accent text-sm">#{String(index + 1).padStart(2, '0')}</span>
                     <h3 className="text-xl md:text-2xl font-bold mt-1">{project.title}</h3>
                     <p className="text-muted-foreground text-sm mt-1">{project.client}</p>
                   </div>
