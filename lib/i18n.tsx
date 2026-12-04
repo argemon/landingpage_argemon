@@ -189,7 +189,7 @@ export const translations = {
       educationTitle: "Bacharelado em Engenharia de Software",
       educationInstitution: "Centro Universitário da Grande Dourados | 2019 – 2025",
       postgraduateTitle: "Pós-graduação em Arquitetura de Software",
-      postgraduateInstitution: "Uniderp | 2026",
+      postgraduateInstitution: "Uniderp | 12/2026",
     },
     referral: {
       tag: "// PROGRAMA DE INDICAÇÃO",
@@ -247,7 +247,7 @@ export const translations = {
       tag: "// QUEM SOU",
       title: "Sobre",
       text1:
-        "Sou Engenheiro de Software especializado em desenvolvimento Backend utilizando .NET. Nos últimos anos participei da construção e evolução de sistemas críticos utilizados diariamente por milhares de usuários, atuando com arquitetura de software, APIs, regras de negócio complexas, integrações, processamento de milhões de registros e soluções em AWS.",
+        "Sou engenheiro de software com registro ativo no CREA (nº 1323515860). Concluí a pós-graduação em Arquitetura de Software em dezembro de 2026 e sou especializado em desenvolvimento backend com .NET. Nos últimos anos participei da construção e evolução de sistemas críticos utilizados diariamente por milhares de usuários, atuando com arquitetura de software, APIs, regras de negócio complexas, integrações, processamento de milhões de registros e soluções em AWS.",
       text2:
         "Embora meu foco seja Backend, também possuo experiência com React e Angular, o que me permite atuar como Full Stack quando necessário. Meu maior diferencial é transformar problemas complexos em soluções simples e confiáveis.",
     },
@@ -511,7 +511,7 @@ export const translations = {
     educationTitle: "Bachelor's in Software Engineering",
     educationInstitution: "Centro Universitário da Grande Dourados | 2019 – 2025",
     postgraduateTitle: "Postgraduate Diploma in Software Architecture",
-    postgraduateInstitution: "Uniderp | 2026",
+    postgraduateInstitution: "Uniderp | 12/2026",
   },
   referral: {
       tag: "// REFERRAL PROGRAM",
@@ -569,7 +569,7 @@ export const translations = {
       tag: "// WHO I AM",
       title: "About",
       text1:
-        "I'm a Software Engineer specialized in Backend development with .NET. Over the past years I've helped build and evolve critical systems used daily by thousands of users, working with software architecture, APIs, complex business rules, integrations, processing of millions of records, and AWS solutions.",
+        "I'm a software engineer with active professional registration in Brazil (CREA No. 1323515860). I completed my postgraduate diploma in Software Architecture in December 2026 and specialize in backend development with .NET. Over the past years I've helped build and evolve critical systems used daily by thousands of users, working with software architecture, APIs, complex business rules, integrations, processing of millions of records, and AWS solutions.",
       text2:
         "Although my focus is Backend, I also have experience with React and Angular, which lets me work Full Stack when needed. My biggest strength is turning complex problems into simple, reliable solutions.",
     },
@@ -833,7 +833,7 @@ export const translations = {
     educationTitle: "Licenciatura en Ingeniería de Software",
     educationInstitution: "Centro Universitário da Grande Dourados | 2019 – 2025",
     postgraduateTitle: "Posgrado en Arquitectura de Software",
-    postgraduateInstitution: "Uniderp | 2026",
+    postgraduateInstitution: "Uniderp | 12/2026",
   },
   referral: {
       tag: "// PROGRAMA DE REFERIDOS",
@@ -891,7 +891,7 @@ export const translations = {
       tag: "// QUIÉN SOY",
       title: "Sobre mí",
       text1:
-        "Soy Ingeniero de Software especializado en desarrollo Backend con .NET. En los últimos años participé en la construcción y evolución de sistemas críticos utilizados a diario por miles de usuarios, trabajando con arquitectura de software, APIs, reglas de negocio complejas, integraciones, procesamiento de millones de registros y soluciones en AWS.",
+        "Soy ingeniero de software con registro profesional activo en Brasil (CREA n.º 1323515860). Completé mi posgrado en Arquitectura de Software en diciembre de 2026 y me especializo en desarrollo backend con .NET. En los últimos años participé en la construcción y evolución de sistemas críticos utilizados a diario por miles de usuarios, trabajando con arquitectura de software, APIs, reglas de negocio complejas, integraciones, procesamiento de millones de registros y soluciones en AWS.",
       text2:
         "Aunque mi enfoque es Backend, también tengo experiencia con React y Angular, lo que me permite actuar como Full Stack cuando es necesario. Mi mayor diferencial es transformar problemas complejos en soluciones simples y confiables.",
     },
